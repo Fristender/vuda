@@ -38,10 +38,10 @@ namespace vuda
 
 #ifdef VUDA_STD_LAYER_ENABLED
 
-			static vk::DispatchLoaderDynamic& getDispatchLoaderDynamic(const vk::UniqueInstance& instance)
+			static vk::detail::DispatchLoaderDynamic& getDispatchLoaderDynamic(const vk::UniqueInstance& instance)
 			{
 				// This dispatch class will fetch all function pointers through the passed instance
-				static vk::DispatchLoaderDynamic local_dldy(instance.get(), vkGetInstanceProcAddr);
+				static vk::detail::DispatchLoaderDynamic local_dldy(instance.get(), vkGetInstanceProcAddr);
 				return local_dldy;
 			}
 
